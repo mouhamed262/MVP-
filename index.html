@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>جسر الاستثمار العالمي - MVP</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+```
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: #333;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .container {
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 10px;
+    }
+
+    .header {
+        text-align: center;
+        color: white;
+        margin-bottom: 20px;
+        padding: 20px 0;
+    }
+
+    .header h1 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .header p {
+        font-size: 1rem;
+        opacity: 0.9;
+        padding: 0 10px;
+    }
+
+    .demo-banner {
+        background: #ff6b6b;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        font-size: 0.9rem;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.7; }
+        100% { opacity: 1; }
+    }
+
+    .mobile-nav {
+        display: flex;
+        background: white;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .nav-item {
+        flex: 1;
+        padding: 15px 5px;
+        text-align: center;
+        background: #f8f9fa;
+        border: none;
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+    }
+
+    .nav-item.active {
+        background: #764ba2;
+        color: white;
+    }
+
+    .content-section {
+        display: none;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .content-section.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+        color: #764ba2;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+        text-align: center;
+    }
+
+    .course-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 0.9rem;
+    }
+
+    .course-item:last-child {
+        border-bottom: none;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: #eee;
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 8px 0;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 4px;
+        transition: width 0.3s ease;
+    }
+
+    .platform-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .platform-card {
+        background: white;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: center;
+        border: 2px solid #eee;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .platform-card:hover, .platform-card:active {
+        transform: scale(0.98);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    .platform-card.halal {
+        border-color: #28a745;
+        background: #f8fff9;
+    }
+
+    .platform-card.haram {
+        border-color: #dc3545;
+        background: #fff8f8;
+        opacity: 0.6;
+    }
+
+    .platform-card h4 {
+        font-size: 1rem;
+        margin-bottom: 5px;
+    }
+
+    .platform-card p {
+        font-size: 0.8rem;
+        color: #666;
+        margin-bottom: 10px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 15px;
+        font-size: 0.7rem;
+        font-weight: bold;
+    }
+
+    .halal-badge {
+        background: #28a745;
+        color: white;
+    }
+
+    .haram-badge {
+        background: #dc3545;
+        color: white;
+    }
+
+    .action-button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 15px 20px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: bold;
+        width: 100%;
+        transition: all 0.3s ease;
+        margin-top: 15px;
+    }
+
+    .action-button:hover, .action-button:active {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .feature-list {
+        list-style: none;
+    }
+
+    .feature-list li {
+        padding: 10px 0;
+        position: relative;
+        padding-right: 25px;
+        font-size: 0.9rem;
+    }
+
+    .feature-list li:before {
+        content: '✓';
+        position: absolute;
+        right: 0;
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        text-align: center;
+    }
+
+    .stat-item h4 {
+        font-size: 1.5rem;
+        color: #764ba2;
+        margin-bottom: 5px;
+    }
+
+    .stat-item p {
+        font-size: 0.8rem;
+        color: #666;
+    }
+
+    .country-selector {
+        width: 100%;
+        padding: 12px;
+        margin: 15px 0;
+        border: 2px solid #eee;
+        border-radius: 8px;
+        font-size: 1rem;
+        background: white;
+    }
+
+    .footer {
+        text-align: center;
+        color: white;
+        padding: 30px 10px;
+        opacity: 0.8;
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    .loading-spinner {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #764ba2;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-left: 10px;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    /* تحسينات إضافية للهواتف */
+    @media (max-width: 480px) {
+        .header h1 {
+            font-size: 1.5rem;
+        }
+        
+        .platform-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        .nav-item {
+            font-size: 0.75rem;
+            padding: 12px 3px;
+        }
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="demo-banner">
+            🚀 نموذج أولي تفاعلي - MVP للعرض والتجربة
+        </div>
+
+```
+    <div class="header">
+        <h1>🌉 جسر الاستثمار العالمي</h1>
+        <p>ربط المستثمرين العرب بالأسواق العالمية بذكاء وأمان شرعي</p>
+    </div>
+
+    <!-- شريط التنقل المحمول -->
+    <div class="mobile-nav">
+        <button class="nav-item active" onclick="showSection('learning')">
+            📚 التعلم
+        </button>
+        <button class="nav-item" onclick="showSection('platforms')">
+            🌍 المنصات
+        </button>
+        <button class="nav-item" onclick="showSection('legal')">
+            ⚖️ قانوني
+        </button>
+        <button class="nav-item" onclick="showSection('stats')">
+            📊 إحصائيات
+        </button>
+    </div>
+
+    <!-- قسم التعلم -->
+    <div id="learning" class="content-section active">
+        <div class="card">
+            <h3>📚 مركز التعلم التفاعلي</h3>
+            
+            <div class="course-item">
+                <span>أساسيات الاستثمار</span>
+                <span style="color: #28a745; font-weight: bold;">مكتمل ✓</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%"></div>
+            </div>
+            
+            <div class="course-item">
+                <span>تحليل الأسهم المتقدم</span>
+                <span style="color: #667eea; font-weight: bold;">60%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%"></div>
+            </div>
+            
+            <div class="course-item">
+                <span>الاستثمار الإسلامي</span>
+                <span style="color: #ffc107; font-weight: bold;">30%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 30%"></div>
+            </div>
+            
+            <button class="action-button" onclick="startLearning()">
+                🎯 بدء التعلم التفاعلي
+            </button>
+        </div>
+    </div>
+
+    <!-- قسم المنصات -->
+    <div id="platforms" class="content-section">
+        <div class="card">
+            <h3>🌍 المنصات العالمية المتاحة</h3>
+            <div class="platform-grid">
+                <div class="platform-card halal" onclick="connectPlatform('Robinhood')">
+                    <h4>Robinhood</h4>
+                    <p>تداول بدون عمولات</p>
+                    <div class="status-badge halal-badge">✓ حلال</div>
+                </div>
+                
+                <div class="platform-card halal" onclick="connectPlatform('EToro')">
+                    <h4>eToro</h4>
+                    <p>التداول الاجتماعي</p>
+                    <div class="status-badge halal-badge">✓ مفلتر</div>
+                </div>
+                
+                <div class="platform-card haram" onclick="showAlert('هذه المنصة غير متوافقة مع الشريعة الإسلامية')">
+                    <h4>Binance</h4>
+                    <p>عملات مشفرة</p>
+                    <div class="status-badge haram-badge">✗ حرام</div>
+                </div>
+                
+                <div class="platform-card halal" onclick="connectPlatform('Interactive Brokers')">
+                    <h4>Interactive Brokers</h4>
+                    <p>للمحترفين</p>
+                    <div class="status-badge halal-badge">✓ موصى</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم الدعم القانوني -->
+    <div id="legal" class="content-section">
+        <div class="card">
+            <h3>⚖️ الدعم القانوني المحلي</h3>
+            <ul class="feature-list">
+                <li>استشارة قانونية فورية</li>
+                <li>إرشاد ضريبي محلي متخصص</li>
+                <li>فتاوى شرعية في الاستثمار</li>
+                <li>دعم متعدد اللغات 24/7</li>
+                <li>توجيه حسب قوانين كل دولة</li>
+            </ul>
+            
+            <select class="country-selector" onchange="selectCountry(this.value)">
+                <option value="">اختر بلدك للحصول على إرشاد قانوني مخصص</option>
+                <option value="sa">🇸🇦 السعودية</option>
+                <option value="ae">🇦🇪 الإمارات</option>
+                <option value="eg">🇪🇬 مصر</option>
+                <option value="ma">🇲🇦 المغرب</option>
+                <option value="jo">🇯🇴 الأردن</option>
+                <option value="kw">🇰🇼 الكويت</option>
+            </select>
+            
+            <button class="action-button" onclick="requestConsultation()">
+                📞 طلب استشارة قانونية مجانية
+            </button>
+        </div>
+    </div>
+
+    <!-- قسم الإحصائيات -->
+    <div id="stats" class="content-section">
+        <div class="card">
+            <h3>📊 إحصائيات المنصة المباشرة</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h4 id="users-count">12,450</h4>
+                    <p>مستخدم نشط</p>
+                </div>
+                <div class="stat-item">
+                    <h4 id="investments-total">$2.3M</h4>
+                    <p>إجمالي استثمارات</p>
+                </div>
+                <div class="stat-item">
+                    <h4 id="satisfaction-rate">95%</h4>
+                    <p>رضا العملاء</p>
+                </div>
+            </div>
+            
+            <button class="action-button" onclick="refreshStats()">
+                🔄 تحديث الإحصائيات المباشرة
+            </button>
+        </div>
+        
+        <div class="card">
+            <h3>🎯 خصائص المنصة المستقبلية</h3>
+            <ul class="feature-list">
+                <li>ذكاء اصطناعي لتحليل المخاطر</li>
+                <li>تنبيهات فورية لفرص الاستثمار</li>
+                <li>محفظة ذكية متوافقة شرعياً</li>
+                <li>تطبيق محمول بتقنيات متطورة</li>
+                <li>تكامل مع البنوك المحلية</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>🔒 جميع المعاملات مشفرة ومؤمنة | 📱 تطبيق الهاتف قيد التطوير</p>
+        <p style="margin-top: 15px; opacity: 0.7;">
+            هذا نموذج أولي يوضح 30% من الفكرة الأساسية<br>
+            النسخة النهائية ستتضمن ميزات أكثر تطوراً وذكاء اصطناعي
+        </p>
+    </div>
+</div>
+
+<script>
+    // تبديل الأقسام
+    function showSection(sectionId) {
+        // إخفاء جميع الأقسام
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.classList.remove('active');
+        });
+        
+        // إزالة التفعيل من جميع الأزرار
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        // تفعيل القسم والزر المطلوب
+        document.getElementById(sectionId).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    // بدء التعلم
+    function startLearning() {
+        showLoadingButton(event.target, 'جاري التحميل...');
+        setTimeout(() => {
+            showAlert('🎓 مرحباً بك في مركز التعلم التفاعلي!\n\nسيتم توجيهك لأول درس: "فهم أساسيات الأسواق المالية"\n\nهذه ميزة تجريبية في النموذج الأولي.');
+            resetButton(event.target, '🎯 بدء التعلم التفاعلي');
+        }, 2000);
+    }
+
+    // ربط المنصة
+    function connectPlatform(platform) {
+        showAlert(`🌍 اتصال آمن بمنصة ${platform}\n\n✅ تم التحقق من الهوية\n✅ تشفير البيانات مكتمل\n✅ فلترة شرعية نشطة\n\nهذه عملية تجريبية في النموذج الأولي.`);
+    }
+
+    // اختيار البلد
+    function selectCountry(countryCode) {
+        if (countryCode) {
+            const countries = {
+                'sa': 'السعودية - تطبيق أنظمة هيئة السوق المالية',
+                'ae': 'الإمارات - تطبيق قوانين هيئة الأوراق المالية',
+                'eg': 'مصر - تطبيق قوانين البورصة المصرية',
+                'ma': 'المغرب - تطبيق أنظمة المجلس الوطني',
+                'jo': 'الأردن - تطبيق قوانين هيئة الأوراق المالية',
+                'kw': 'الكويت - تطبيق أنظمة بورصة الكويت'
+            };
+            showAlert(`📋 تم اختيار: ${countries[countryCode]}\n\nسيتم تخصيص جميع الإرشادات القانونية والضريبية حسب قوانين بلدك.`);
+        }
+    }
+
+    // طلب استشارة
+    function requestConsultation() {
+        showLoadingButton(event.target, 'جاري الإرسال...');
+        setTimeout(() => {
+            showAlert('📞 تم إرسال طلب الاستشارة القانونية!\n\n✅ سيتم التواصل معك خلال 24 ساعة\n✅ استشارة مجانية لمدة 30 دقيقة\n✅ خبير قانوني متخصص في بلدك\n\nرقم الطلب: #MVP-2024-001');
+            resetButton(event.target, '📞 طلب استشارة قانونية مجانية');
+        }, 1500);
+    }
+
+    // تحديث الإحصائيات
+    function refreshStats() {
+        showLoadingButton(event.target, 'جاري التحديث...');
+        
+        setTimeout(() => {
+            // تحديث الأرقام بشكل عشوائي للتأثير
+            document.getElementById('users-count').textContent = (12450 + Math.floor(Math.random() * 100)).toLocaleString();
+            document.getElementById('investments-total').textContent = '$' + (2.3 + (Math.random() * 0.2)).toFixed(1) + 'M';
+            document.getElementById('satisfaction-rate').textContent = (95 + Math.floor(Math.random() * 4)) + '%';
+            
+            resetButton(event.target, '🔄 تحديث الإحصائيات المباشرة');
+            showAlert('📊 تم تحديث الإحصائيات المباشرة!\n\nالبيانات محدثة لحظياً من قاعدة البيانات.');
+        }, 1000);
+    }
+
+    // مساعدات الواجهة
+    function showLoadingButton(button, text) {
+        button.innerHTML = text + '<span class="loading-spinner"></span>';
+        button.disabled = true;
+    }
+
+    function resetButton(button, originalText) {
+        button.innerHTML = originalText;
+        button.disabled = false;
+    }
+
+    function showAlert(message) {
+        alert(message);
+    }
+
+    // تأثيرات التحميل
+    document.addEventListener('DOMContentLoaded', function() {
+        // تأثير ظهور تدريجي للبطاقات
+        const cards = document.querySelectorAll('.card');
+        cards.forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.style.transition = 'all 0.6s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, index * 300);
+        });
+
+        // محاكاة تحديث الإحصائيات كل 10 ثواني
+        setInterval(() => {
+            const userCount = document.getElementById('users-count');
+            if (userCount) {
+                const currentCount = parseInt(userCount.textContent.replace(',', ''));
+                userCount.textContent = (currentCount + Math.floor(Math.random() * 5)).toLocaleString();
+            }
+        }, 10000);
+    });
+
+    // دعم النقر بالإصبع للأجهزة المحمولة
+    document.addEventListener('touchstart', function() {}, true);
+</script>
+```
+
+</body>
+</html>
